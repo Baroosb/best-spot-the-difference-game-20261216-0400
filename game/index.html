@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Reef — Twin Pictures</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='42' cy='42' r='30' fill='none' stroke='%23ffc857' stroke-width='12'/><line x1='64' y1='64' x2='90' y2='90' stroke='%23ffc857' stroke-width='14' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span></div>
+      <div>
+        <h1>Lantern Reef</h1>
+        <p>TWIN PICTURES &middot; SPOT THE DIFFERENCE</p>
+      </div>
+    </div>
+    <div id="remaining-box" aria-live="polite">
+      <span class="remaining-label">REMAINING</span>
+      <span id="remaining-count">10</span>
+      <span class="remaining-sub">differences to find</span>
+    </div>
+    <div class="stat"><span class="stat-label">TIME</span><span id="timer">3:00</span></div>
+    <div class="stat"><span class="stat-label">SCORE</span><span id="score">0</span></div>
+    <div class="stat"><span class="stat-label">STREAK</span><span id="streak">×0</span></div>
+  </header>
+
+  <nav id="controls" aria-label="Game controls">
+    <div class="scene-tabs" role="tablist">
+      <button class="scene-tab active" data-scene="0">1 · Lantern Reef</button>
+      <button class="scene-tab" data-scene="1">2 · Alpine Village</button>
+      <button class="scene-tab" data-scene="2">3 · Oasis Caravan</button>
+    </div>
+    <div class="difficulty" aria-label="Difficulty">
+      <button data-diff="relaxed">Relaxed · 7</button>
+      <button data-diff="classic" class="active">Classic · 10</button>
+      <button data-diff="expert">Expert · 12</button>
+    </div>
+    <button id="hint-btn">💡 Hint <span id="hints-left">(3)</span></button>
+    <button id="restart-btn">↻ Restart</button>
+  </nav>
+
+  <section id="panels">
+    <figure class="panel">
+      <figcaption><span class="panel-tag">ORIGINAL</span><span class="panel-name" id="name-left">Lantern Reef</span></figcaption>
+      <div class="canvas-wrap"><canvas id="canvas-left" width="640" height="480"></canvas></div>
+    </figure>
+    <div id="versus" aria-hidden="true">VS</div>
+    <figure class="panel">
+      <figcaption><span class="panel-tag twin">TWIN</span><span class="panel-name" id="name-right">Lantern Reef</span></figcaption>
+      <div class="canvas-wrap"><canvas id="canvas-right" width="640" height="480"></canvas></div>
+    </figure>
+  </section>
+
+  <footer id="statusbar">
+    <div id="progress-dots" aria-label="Found progress"></div>
+    <p id="message">Click a difference on either picture. Wrong clicks cost 5 seconds — hunt carefully!</p>
+    <p class="keys">Keys: <b>H</b> hint · <b>R</b> restart · <b>1–3</b> scene · <b>←→↑↓</b> move ring · <b>Enter</b> mark</p>
+  </footer>
+
+  <div id="overlay" hidden>
+    <div class="overlay-card">
+      <h2 id="overlay-title">Scene complete!</h2>
+      <p id="overlay-text"></p>
+      <div class="overlay-actions">
+        <button id="overlay-next">Next scene →</button>
+        <button id="overlay-replay">Play again</button>
+      </div>
+    </div>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
